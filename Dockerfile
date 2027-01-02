@@ -13,15 +13,15 @@ FROM public.ecr.aws/aws-cli/aws-cli:latest AS aws-source
 # --- Runtime stage ---
 FROM debian:bookworm-slim
 
-ARG GH_CLI_VERSION=2.103.3
+ARG GH_CLI_VERSION=2.108.0
 # kiro-cli is pinned by version + SHA256. AWS publishes versioned URLs and
 # per-zip .sha256 files at https://desktop-release.q.us-east-1.amazonaws.com/<ver>/
 # and a manifest at /latest/manifest.json. To upgrade: run scripts/update-kiro-cli.sh
 # which rewrites these three ARGs. Pinning keeps this layer cacheable across
 # builds — it only invalidates when the pin is intentionally bumped.
-ARG KIRO_CLI_VERSION=3.1.0
-ARG KIRO_CLI_SHA256_AMD64=6f43c9ca9811d1ef2d4b47148667243b5af2d4aaea7cdef3e9a6af1c10d4c8ba
-ARG KIRO_CLI_SHA256_ARM64=744701a386299ecc562766c591c54850cfae95775c19c0d6e3f4b5eaf55f87b0
+ARG KIRO_CLI_VERSION=3.14.0
+ARG KIRO_CLI_SHA256_AMD64=71ff4460f103fc482eb5e4a44906e8355b95b3ce6594f26e62f1c93744360c40
+ARG KIRO_CLI_SHA256_ARM64=e13f4ccd2465034688186ef92f06ff12779227a557e1cd18a8229f3d75f34d4b
 
 # Layer 1: stable system packages (rarely changes)
 # tini is needed as PID 1 so zombie children spawned by the agent (e.g.
